@@ -1,0 +1,20 @@
+CACHE MANIFEST v2
+
+CACHE:
+style.css
+qrcode.png
+success.jpg
+failed.jpg
+background.jpg
+goldhen_2.4b18.14.bin
+index.html
+wobkot\kernel.js
+wobkot\main.js
+wobkot\misc.js
+wobkot\userland.js
+wobkot\worker.js
+wobkot\ps4\afterglow.js
+wobkot\ps4\impl.js
+
+NETWORK:
+*
