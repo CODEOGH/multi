@@ -26,8 +26,6 @@ Ensure your root directory matches the layout below:
 ├── index.html                   # Main entry landing page
 ├── style.css                    # Centralized styling, animations, and local font config
 ├── background.jpg               # Your custom menu background graphic
-├── success.jpg                  # Full-screen graphic displayed on exploit success
-├── failed.jpg                   # Full-screen graphic displayed on exploit failure
 ├── qrcode.png                   # Custom QR Code for donations and support
 ├── PressStart2P-Regular.ttf     # Local arcade font file (required for offline styling)
 ├── goldhen_2.4b18.14.bin        # GoldHEN payload binary (v2.4b18.13 payload)
