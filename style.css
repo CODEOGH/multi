@@ -1,118 +1,97 @@
-/* Chargement de la police rétro en local (Hors-ligne) */
-@font-face {
-    font-family: 'Press Start 2P';
-    src: url('PressStart2P-Regular.ttf') format('truetype');
-    font-weight: normal;
-    font-style: normal;
-}
-
 html {
-    background-image: url('background.jpg'); /* VOTRE FOND PLEIN ÉCRAN EST MAINTENU ICI */
-    background-position: center;
-    background-size: 100% 100%; 
-    background-attachment: fixed;
-    background-repeat: no-repeat;
-    background-color: #000000;
-    color: rgb(236, 81, 10);
+    background-color: #080809;
+    color: #04f104;
     text-align: center;
     overflow: hidden;
-    font-family: 'Press Start 2P', monospace; 
+}
+
+body {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    min-height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #080809;
+    background-image:
+        linear-gradient(
+            90deg,
+            #080809 0%,
+            rgba(8, 8, 9, 0.85) 8%,
+            rgba(8, 8, 9, 0) 22%,
+            rgba(8, 8, 9, 0) 78%,
+            rgba(8, 8, 9, 0.85) 92%,
+            #080809 100%
+        ),
+        linear-gradient(
+            180deg,
+            rgb(255, 115, 0) 0%,
+            rgba(255, 115, 0, 0.664) 3.4%,
+            rgba(255, 115, 0, 0.541) 6.8%,
+            rgba(255, 115, 0, 0.199) 10.1%,
+            rgba(26, 4, 10, 0.03) 12.8%,
+            rgba(8, 8, 9, 0) 15%
+        );
+    background-position: center top;
+    background-repeat: no-repeat;
+    transform: translateZ(0);
+    color: rgb(7, 238, 7);
+    font-family: 'Press Start 2P', monospace;
 }
 
 h1 {
-    font-size: 30px; 
-    color: rgb(255, 255, 255);
-    line-height: 1.8;
-    animation: neonPulse 2.5s infinite ease-in-out; 
+    position: relative;
+    z-index: 1;
+    font-family: 'Press Start 2P', monospace;
+    font-weight: normal;
+    letter-spacing: 0;
+    font-size: 30px;
+    color: rgb(23, 248, 2);
 }
 
+a {
+    text-decoration: none;
+}
 
-/* ==========================================================================
-   ZONE COMMUNE QR CODE & REMERCIEMENTS (TOUTES PAGES)
-   ========================================================================== */
+hr {
+    width: 92%;
+    margin-left: auto;
+    margin-right: auto;
+    border: 0;
+    height: 5px;
+    background: linear-gradient(to right, transparent, #19e607, #049c18, #03e74f, transparent);
+}
 
-/* Positionnement fixe du QR Code au milieu de l'espace noir vide */
-#qr-container {
-    position: fixed;
-    bottom: 22vh; /* Position abaissée de 24vh à 22vh pour équilibrer sa plus grande taille */
+#msgs::after {
+    content: "";
+    position: absolute;
+    top: 100%;
     left: 50%;
-    transform: translateX(-50%);
-    z-index: 10;
+    width: 380px;
+    height: 380px;
+    margin-top: 37px;
+    margin-left: -190px;
+    z-index: -1;
+    pointer-events: none;
+    background:
+        url('qrcode.png') center no-repeat,
+        radial-gradient(circle closest-side,
+            rgba(255, 115, 0, 1.000) 0%,
+            rgba(255, 115, 0, 0.968) 10%,
+            rgba(255, 115, 0, 0.876) 20%,
+            rgba(255, 115, 0, 0.739) 30%,
+            rgba(255, 115, 0, 0.578) 40%,
+            rgba(255, 115, 0, 0.414) 50%,
+            rgba(255, 115, 0, 0.265) 60%,
+            rgba(255, 115, 0, 0.146) 70%,
+            rgba(255, 115, 0, 0.062) 80%,
+            rgba(255, 115, 0, 0.015) 90%,
+            rgba(255, 115, 0, 0.000) 100%);
 }
 
-/* Positionnement de la section de remerciements tout en bas de l'écran */
-.thanks-container {
-    position: fixed;
-    bottom: 25px;
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 10;
-    width: 100%;
-}
-
-
-/* Bloc d'affichage de l'image du QR Code uniquement (Agrandie) */
-.qr-image {
-    display: block;
-    width: 160px; /* Augmenté de 12px à 160px */
-    height: 160px; /* Augmenté de 12px à 160px */
-    border-radius: 6px;
-    background-image: url('qrcode.png'); /* Chargement de votre QR Code */
-    background-size: 100% 100%;
-    background-position: center;
-    background-repeat: no-repeat;
-    background-color: #ffffff; 
-}
-
-/* Texte amical sous le QR Code (Plus grand et lisible) */
-.qr-box p {
-    font-size: 10px; /* Augmenté de 8px à 10px pour être bien visible */
-    color: #ffffff;
-    margin-top: 12px; /* Espacement ajusté */
-    margin-bottom: 0;
-    white-space: nowrap;
-    letter-spacing: 0.5px;
-    text-shadow: 0 0 5px #ff6600;
-}
-
-/* ==========================================================================
-   ANIMATIONS & ÉCRANS DE STATUT FINAUX
-   ========================================================================== */
-
-@keyframes neonPulse {
-    0%, 100% {
-        text-shadow: 0 0 7px #ff6600, 0 0 15px #ff6600, 0 0 25px #ff6600;
+@media (orientation: portrait) {
+    body {
+        background-size: 100% 100%, 100% 780px;
     }
-    50% {
-        text-shadow: 0 0 12px #ff6600, 0 0 25px #ff6600, 0 0 40px #ff6600, 0 0 55px #ff4500;
-    }
-}
-
-@keyframes borderPulse {
-    0%, 100% {
-        box-shadow: 0 0 4px #ff5500, 0 0 10px #ff7700, 0 0 20px #ff7700, 0 0 40px #ff4500;
-    }
-    50% {
-        box-shadow: 0 0 6px #ff4500, 0 0 15px #ff8800, 0 0 30px #ff8800, 0 0 55px #ff3300;
-    }
-}
-
-.full-screen-status {
-    display: none; 
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 9999;
-}
-
-
-#main-container {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    height: 100vh;
-    box-sizing: border-box;
-    padding: 50px 30px;
 }
